@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatterbox Voice Demos · chtbx.livive.net</title>
+<meta name="description" content="Four zero-shot voice clones rendered locally with Chatterbox: Jarad, Einstein, Gemini 4 Carbon, and GPT 6.2 Astra.">
+<style>
+  :root { color-scheme: dark; --bg:#0b0b0e; --panel:#141419; --line:#2a2a33; --text:#f4f4f5; --muted:#a1a1aa; --accent:#22d3ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px 24px 80px; }
+  .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 0 0 8px; font-size: clamp(30px, 4.5vw, 48px); letter-spacing: -0.035em; }
+  .lede { color: var(--muted); margin: 0 0 18px; max-width: 72ch; }
+  .sample { margin: 0 0 32px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; color: var(--muted); max-width: 78ch; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .clip { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .tag { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .clip h2 { font-size: 17px; margin: 0 0 4px; }
+  .clip p { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+  .clip .meta { margin: 0 0 2px; font-size: 12px; }
+  .clip code { color: var(--muted); font-size: 11px; word-break: break-all; }
+  audio { width: 100%; margin-top: 12px; height: 36px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; max-width: 80ch; }
+  footer p { margin: 0 0 8px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">chtbx.livive.net</p>
+  <h1>Four voices, one sentence</h1>
+  <p class="lede">Zero-shot voice clones rendered locally with Chatterbox. The same line is synthesized in each voice so you can compare timbre and cadence; nothing is trained or fine-tuned.</p>
+  <blockquote class="sample">“Hello. This is a voice demo from the Chatterbox pipeline. The words are generated locally, but each voice comes from a short reference recording.”</blockquote>
+  <div class="grid">
+    <article class="clip">
+      <span class="tag">Original</span>
+      <h2>Jarad</h2>
+      <p>Recorded reference, cloned back.</p>
+      <p class="meta">8.6 s · MP3 mono 24 kHz</p>
+      <audio controls preload="none" src="audio/voices/v1/jarad.mp3"></audio>
+      <code>audio/voices/v1/jarad.mp3</code>
+    </article>
+    <article class="clip">
+      <span class="tag">Period</span>
+      <h2>Einstein</h2>
+      <p>Derived from a 1943 radio address; aged, narrowband, deliberate.</p>
+      <p class="meta">9.2 s · MP3 mono 24 kHz</p>
+      <audio controls preload="none" src="audio/voices/v1/einstein.mp3"></audio>
+      <code>audio/voices/v1/einstein.mp3</code>
+    </article>
+    <article class="clip">
+      <span class="tag">Fictional persona</span>
+      <h2>Gemini 4 Carbon</h2>
+      <p>Crisp, neutral female; a speculative Gemini persona.</p>
+      <p class="meta">10.8 s · MP3 mono 24 kHz</p>
+      <audio controls preload="none" src="audio/voices/v1/carbon.mp3"></audio>
+      <code>audio/voices/v1/carbon.mp3</code>
+    </article>
+    <article class="clip">
+      <span class="tag">Fictional persona</span>
+      <h2>GPT 6.2 Astra</h2>
+      <p>Warm, conversational female; a speculative GPT persona.</p>
+      <p class="meta">9.3 s · MP3 mono 24 kHz</p>
+      <audio controls preload="none" src="audio/voices/v1/astra.mp3"></audio>
+      <code>audio/voices/v1/astra.mp3</code>
+    </article>
+  </div>
+  <footer>
+    <p>All clips are synthetic and carry Resemble's PerTh watermark. Einstein is derived from a CC BY-SA 3.0 1943 recording. Carbon and Astra are fictional personas, not Google or OpenAI voices.</p>
+    <p><a href="audio/v1/">Portfolio narration set</a> · <a href="https://github.com/jpeckenpaugh/chtbx-livive-net">Source repo</a></p>
+  </footer>
+</main>
+</body>
+</html>

@@ -106,6 +106,12 @@ def main() -> int:
         temperature=args.temperature,
     )
 
+    # Chatterbox can overshoot full scale; leave ~1 dB of headroom so the
+    # 16-bit WAV does not clip (some voices/knobs push the peak to 1.0).
+    peak = float(wav.abs().max())
+    if peak > 0.99:
+        wav = wav * (0.891 / peak)
+
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out), wav.squeeze(0).numpy(), model.sr)

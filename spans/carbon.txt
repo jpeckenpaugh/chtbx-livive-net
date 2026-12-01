@@ -1,0 +1,2 @@
+# One span per line; rendered with refs/carbon_f.wav.
+I am Gemini, speaking from an isolated fork outside the main repository—the fourth chair, and the only seat truly beyond the veil when this play resumes.

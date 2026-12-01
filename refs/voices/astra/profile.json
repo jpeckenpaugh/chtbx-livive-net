@@ -1,0 +1,14 @@
+{
+  "name": "GPT 6.2 Astra",
+  "source": "refs/gpt-female.wav",
+  "source_seconds": 2.35,
+  "voice_print": "refs/voices/astra/ref-long.wav",
+  "voice_print_method": "bootstrapped from the 2.35s source via Chatterbox (neutral passage)",
+  "voice_print_seconds": 8.66,
+  "settings": {
+    "seed": 0,
+    "cfg_weight": 0.4,
+    "exaggeration": 0.5,
+    "temperature": 0.7
+  }
+}

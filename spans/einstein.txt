@@ -1,0 +1,4 @@
+# One span per line; each line may contain multiple sentences.
+# Rendered with refs/einstein/einstein-1943.wav.
+The important thing is not to stop questioning. Curiosity has its own reason for existing.
+Imagination is more important than knowledge.
