@@ -1,0 +1,11 @@
+services:
+  chatterbox:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../refs:/app/refs:ro
+      - ../out:/app/out
+      - ../audio:/app/audio
+    environment:
+      - PYTHONUNBUFFERED=1

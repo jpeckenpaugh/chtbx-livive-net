@@ -1,0 +1,15 @@
+[project]
+name = "chtbx-livive-net"
+version = "0.1.0"
+description = "Zero-shot voice cloning and web audio rendering with Chatterbox TTS"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "chatterbox-tts==0.1.7",
+    "setuptools>=77.0.3,<81",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]

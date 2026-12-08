@@ -1,0 +1,15 @@
+[audio]
+sample_rate = 24000
+channels = 1
+format = "mp3"
+bitrate = "64k"
+target_dbfs = -25.0
+peak_ceiling_dbfs = -1.0
+
+[synthesis]
+default_ref = "refs/jarad.m4a"
+phrases_file = "phrases.txt"
+web_audio_dir = "audio/v1"
+cfg_weight = 0.5
+exaggeration = 0.5
+temperature = 0.8
