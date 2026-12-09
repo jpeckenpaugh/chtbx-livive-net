@@ -17,11 +17,11 @@ import subprocess
 import sys
 
 import numpy as np
-
-from gen import normalize_ref, pick_device  # also installs the warning filters
-import torch
 import soundfile as sf
-from chatterbox.tts import ChatterboxTTS
+
+# torch, ChatterboxTTS, and gen are imported lazily in main() (the only place
+# they're used) so the pure helpers here (slugify, read_phrases) can be
+# imported -- e.g. by tests/test_utils.py in CI -- without the heavy ML stack.
 
 # Why not loudnorm/EBU R128? These are very short clips with high crest factor
 # (peaks ~18-24 dB above speech level). EBU R128 targets a hot integrated
@@ -100,6 +100,13 @@ def encode(wav_path: pathlib.Path, out_path: pathlib.Path, fmt: str, bitrate: st
 
 
 def main() -> int:
+    # Import gen first: it installs the third-party warning filters before
+    # its own torch/Chatterbox imports run.
+    from gen import normalize_ref, pick_device
+
+    import torch
+    from chatterbox.tts import ChatterboxTTS
+
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--ref", required=True, help="reference clip of the target voice")

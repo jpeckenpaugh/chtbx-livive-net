@@ -14,5 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
+      # Lightweight direct deps only (declared in pyproject.toml /
+      # requirements.txt). The unit tests exercise pure utils in
+      # fetch_tts_refs / render_phrases, whose top-level imports need
+      # numpy/requests/soundfile; the heavy torch/Chatterbox stack from
+      # requirements.txt is lazy-imported in render_phrases.main() and
+      # is not needed (or wanted) in CI.
+      - name: Install test dependencies
+        run: python -m pip install "numpy>=2.0" "requests>=2.32" "soundfile>=0.12"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v

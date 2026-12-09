@@ -1,4 +1,7 @@
 chatterbox-tts==0.1.7
+numpy>=2.0
+requests>=2.32
+soundfile>=0.12
 
 # resemble-perth's watermarker imports pkg_resources, which setuptools removed
 # in v81. torch needs setuptools>=77.0.3, so pin below 81.
